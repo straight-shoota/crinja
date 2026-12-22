@@ -9,11 +9,7 @@ class Crinja::Config
   delegate autoescape?, to: autoescape
 
   def autoescape=(flag : Bool)
-    if flag
-      @autoescape = Autoescape::DISABLED
-    else
-      @autoescape = Autoescape::ENABLED
-    end
+    @autoescape = flag ? Autoescape::ENABLED : Autoescape::DISABLED
   end
 
   # A list of *disabled_filters* that will raise a `SecurityError` when invoked.
