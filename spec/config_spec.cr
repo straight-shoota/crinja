@@ -21,6 +21,24 @@ describe Crinja::Config do
     end
   end
 
+  describe "#autoescape=(Bool)" do
+    it "enables autoescape with true" do
+      env = Crinja.new
+      env.config.autoescape = true
+      env.config.autoescape?.should be_true
+      env.config.autoescape?("index.txt").should be_true
+      env.from_string("{{ name }}").render({"name" => "a'b"}).should eq "a&#39;b"
+    end
+
+    it "disables autoescape with false" do
+      env = Crinja.new
+      env.config.autoescape = false
+      env.config.autoescape?.should be_false
+      env.config.autoescape?("index.html").should be_false
+      env.from_string("{{ name }}").render({"name" => "a'b"}).should eq "a'b"
+    end
+  end
+
   describe "disabled" do
     it "uses enabled function" do
       restricted_env.from_string(%({{ range(1) }})).render.should eq "[0]"
